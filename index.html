@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <script>
+    // Áp chế độ Sáng/Tối đã lưu ngay từ đầu để không bị nháy màu
     try { if (localStorage.getItem('cfop-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -1096,9 +1097,10 @@
 
     function generateCaseSVG(tab, caseItem) {
       const scheme = COLOR_SCHEMES[currentSchemeKey];
-      const light = isLightTheme();
-      const dimColor = light ? '#cbd5e1' : '#1e293b';
-      const strokeColor = light ? '#f8fafc' : '#090d16';
+      // Hình sơ đồ luôn nằm trên một tấm nền tối riêng để các ô màu/ô vàng nổi rõ ở cả hai chế độ
+      const light = false;
+      const dimColor = '#2a374d';
+      const strokeColor = '#090d16';
       lastDiagramLabel = null;
 
       const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
@@ -1145,7 +1147,7 @@
 
         const S = 15, A = 0.866 * S, B = 0.5 * S, C = S, h = 0.455;
         const P = (x, y, z) => [50 + (x - z) * A, 50 + (x + z) * B - y * C];
-        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
+        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
         svg += poly([P(-1.5, 1.5, -1.5), P(1.5, 1.5, -1.5), P(1.5, -1.5, -1.5), P(1.5, -1.5, 1.5), P(-1.5, -1.5, 1.5), P(-1.5, 1.5, 1.5)], light ? '#e2e8f0' : '#0b1220', light ? '#94a3b8' : '#334155', 0.8);
         const cell = (info, pts) => {
           const cb = info.cubie;
@@ -1191,7 +1193,7 @@
           { col: 9, row: 3, n: [0, 0, -1], at: (r, c) => [1 - c, 1 - r, -1] },      // B
           { col: 3, row: 6, n: [0, -1, 0], at: (r, c) => [c - 1, -1, 1 - r] }       // D
         ];
-        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
+        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
         for (const fc of faces) {
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
@@ -1233,7 +1235,7 @@
         return scheme[faceCode] || dimColor;
       };
 
-      let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
+      let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
       const start = 17, cell = 22;
 
       for (let r = 0; r < 3; r++) {
