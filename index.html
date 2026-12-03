@@ -2,6 +2,9 @@
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    try { if (localStorage.getItem('cfop-theme') === 'light') document.documentElement.classList.add('light'); } catch (e) {}
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>CFOP Master 3D — Học Giải Rubik 3x3 Nâng Cao</title>
   <!-- Tailwind CSS CDN -->
@@ -97,6 +100,57 @@
       user-select: none;
     }
 
+
+    /* ===== CHẾ ĐỘ SÁNG (html.light): ghi đè các lớp màu tối đang dùng ===== */
+    html.light { color-scheme: light; }
+    html.light body { background-color: #f1f5f9; color: #0f172a; }
+    html.light .glass-panel { background: rgba(255,255,255,0.88); border-color: rgba(15,23,42,0.10); box-shadow: 0 10px 30px -12px rgba(15,23,42,0.18); }
+    html.light .glass-card { background: rgba(255,255,255,0.8); border-color: rgba(15,23,42,0.10); }
+    html.light .glass-card:hover { background: #ffffff; border-color: rgba(2,132,199,0.55); }
+    html.light .glass-card.active-case { background: rgba(14,165,233,0.12); border-color: #0284c7; box-shadow: 0 0 16px rgba(2,132,199,0.2); }
+    html.light ::-webkit-scrollbar-track { background: rgba(148,163,184,0.25); }
+    html.light .bg-slate-950\/90, html.light .bg-slate-950\/80, html.light .bg-slate-950\/70, html.light .bg-slate-950\/60 { background-color: rgba(241,245,249,0.9); }
+    html.light .bg-slate-900\/90, html.light .bg-slate-900\/75, html.light .bg-slate-900 { background-color: rgba(255,255,255,0.92); }
+    html.light .bg-slate-800, html.light .bg-slate-800\/80 { background-color: #e2e8f0; }
+    html.light .from-slate-950, html.light .via-slate-900, html.light .to-slate-950, html.light .from-slate-900\/90 { --tw-gradient-from: #f8fafc; --tw-gradient-via: #f1f5f9; --tw-gradient-to: #e2e8f0; --tw-gradient-stops: #f8fafc, #f1f5f9, #e2e8f0; }
+    html.light .border-slate-800, html.light .border-slate-800\/90, html.light .border-slate-800\/80, html.light .border-slate-800\/70,
+    html.light .border-slate-700, html.light .border-slate-700\/80 { border-color: rgba(15,23,42,0.14); }
+    html.light .text-slate-300 { color: #334155; }
+    html.light .text-slate-200 { color: #1e293b; }
+    html.light .text-white { color: #0f172a; }
+    html.light .bg-sky-600.text-white, html.light .bg-gradient-to-r.text-white, html.light .move-token.active { color: #ffffff; }
+    html.light h1.bg-clip-text { background-image: linear-gradient(to right, #0369a1, #0ea5e9, #d97706); }
+    html.light .hover\:text-white:hover, html.light .hover\:text-slate-200:hover { color: #0f172a; }
+    html.light .hover\:bg-slate-700:hover, html.light .hover\:bg-slate-800\/60:hover { background-color: #cbd5e1; }
+    html.light .hover\:border-slate-500:hover { border-color: #64748b; }
+    /* Màu còn thiếu (chip lọc nhóm, token nước đi, ô thu nhỏ, trạng thái "đã xong") */
+    html.light .bg-slate-900\/70 { background-color: #e2e8f0; }
+    html.light .bg-slate-800\/90 { background-color: #f1f5f9; }
+    html.light .bg-slate-950\/85 { background-color: #ffffff; }
+    html.light .bg-sky-950\/60 { background-color: #dbeafe; }
+    html.light .bg-slate-500 { background-color: #64748b; }
+    html.light .border-sky-700\/50 { border-color: #3b82f6; }
+    html.light .hover\:text-slate-200:hover { color: #0f172a; }
+    /* Chữ gợi ý/nhấn: đậm và tương phản cao trên nền sáng */
+    html.light .text-sky-300 { color: #075985; font-weight: 600; }
+    html.light .text-sky-400 { color: #0369a1; font-weight: 600; }
+    html.light .text-emerald-300, html.light .text-emerald-400 { color: #065f46; font-weight: 600; }
+    html.light .text-amber-300, html.light .text-amber-300\/95, html.light .text-amber-400 { color: #92400e; font-weight: 600; }
+    html.light .text-purple-300, html.light .text-purple-400 { color: #6b21a8; font-weight: 600; }
+    html.light .text-red-200, html.light .text-red-300, html.light .text-red-400 { color: #991b1b; font-weight: 600; }
+    html.light .text-slate-500 { color: #475569; }
+    html.light .text-slate-400, html.light .text-slate-400\/80 { color: #334155; }
+    html.light .bg-amber-500\/20, html.light .bg-amber-500\/15 { background-color: rgba(245,158,11,0.22); }
+    html.light .bg-sky-500\/20, html.light .bg-sky-500\/25 { background-color: rgba(14,165,233,0.20); }
+    html.light .bg-emerald-500\/20, html.light .bg-emerald-500\/15, html.light .bg-emerald-600\/20 { background-color: rgba(16,185,129,0.20); }
+    html.light .border-amber-500\/30, html.light .border-amber-500\/40 { border-color: rgba(180,83,9,0.55); }
+    html.light .border-sky-500\/30, html.light .border-sky-500\/40, html.light .border-sky-500\/50 { border-color: rgba(3,105,161,0.55); }
+    html.light .border-emerald-500\/30, html.light .border-emerald-500\/40 { border-color: rgba(4,120,87,0.55); }
+    html.light .timer-idle { color: #0f172a; }
+    html.light select option { background-color: #ffffff; color: #0f172a; }
+    html.light #rubik-canvas-container { background-image: linear-gradient(to bottom, #e2e8f0, #f1f5f9, #dbe4ef); }
+    html.light #bg-canvas { opacity: 0.18; }
+
     /* Mobile: KHÔNG ghim cả khối "sân khấu" (cao hơn màn hình nên không cuộn xuống được danh sách case).
        Chỉ ghim riêng vùng khối 3D, ngay dưới thanh tiêu đề; phần điều khiển phía dưới cuộn bình thường. */
     @media (max-width: 1023px) {
@@ -165,6 +219,12 @@
         <button id="btn-toggle-sound" title="Bật/Tắt âm thanh cơ học Rubik" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition flex items-center gap-1">
           <span id="sound-icon">🔊</span>
           <span class="hidden md:inline">Âm thanh</span>
+        </button>
+
+        <!-- Theme Toggle: Sáng / Tối -->
+        <button id="btn-toggle-theme" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển chế độ Sáng / Tối" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800/80 text-slate-200 border border-slate-700 hover:border-slate-500 transition flex items-center gap-1.5">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label" class="hidden md:inline">Tối</span>
         </button>
 
         <!-- Notation Guide Modal Button -->
@@ -645,6 +705,7 @@
     };
 
     let currentSchemeKey = 'W';
+    const isLightTheme = () => document.documentElement.classList.contains('light');
 
     /********************************************************************
      * 3. ALGORITHM PARSER & INVERSE GENERATOR
@@ -1035,8 +1096,9 @@
 
     function generateCaseSVG(tab, caseItem) {
       const scheme = COLOR_SCHEMES[currentSchemeKey];
-      const dimColor = '#1e293b';
-      const strokeColor = '#090d16';
+      const light = isLightTheme();
+      const dimColor = light ? '#cbd5e1' : '#1e293b';
+      const strokeColor = light ? '#f8fafc' : '#090d16';
       lastDiagramLabel = null;
 
       const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
@@ -1084,7 +1146,7 @@
         const S = 15, A = 0.866 * S, B = 0.5 * S, C = S, h = 0.455;
         const P = (x, y, z) => [50 + (x - z) * A, 50 + (x + z) * B - y * C];
         let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
-        svg += poly([P(-1.5, 1.5, -1.5), P(1.5, 1.5, -1.5), P(1.5, -1.5, -1.5), P(1.5, -1.5, 1.5), P(-1.5, -1.5, 1.5), P(-1.5, 1.5, 1.5)], '#0b1220', '#334155', 0.8);
+        svg += poly([P(-1.5, 1.5, -1.5), P(1.5, 1.5, -1.5), P(1.5, -1.5, -1.5), P(1.5, -1.5, 1.5), P(-1.5, -1.5, 1.5), P(-1.5, 1.5, 1.5)], light ? '#e2e8f0' : '#0b1220', light ? '#94a3b8' : '#334155', 0.8);
         const cell = (info, pts) => {
           const cb = info.cubie;
           const fill = isActive(cb) ? scheme[info.face] : dimColor;
@@ -1183,7 +1245,7 @@
 
       for (let i = 0; i < 3; i++) {
         const coord = i - 1;
-        const side = (info) => tab === 'oll' ? (info.face === 'U' ? scheme.U : '#334155') : scheme[info.face];
+        const side = (info) => tab === 'oll' ? (info.face === 'U' ? scheme.U : (light ? '#cbd5e1' : '#334155')) : scheme[info.face];
         const bFill = side(vSim.getStickerInfoAt(coord, 1, -1, 0, 0, -1));
         const fFill = side(vSim.getStickerInfoAt(coord, 1, 1, 0, 0, 1));
         const lFill = side(vSim.getStickerInfoAt(-1, 1, coord, -1, 0, 0));
@@ -1398,16 +1460,16 @@
             if (this.smartHighlight) {
               if (this.currentMode === 'oll') {
                 if (c.homeY === 1 && st.faceKey !== 'U') {
-                  col.lerp(new THREE.Color('#1e293b'), 0.78);
+                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#1e293b'), isLightTheme() ? 0.62 : 0.78);
                 } else if (c.homeY < 1) {
-                  col.lerp(new THREE.Color('#0f172a'), 0.45);
+                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#0f172a'), isLightTheme() ? 0.28 : 0.45);
                 }
               } else if (this.currentMode === 'pll') {
                 if (c.homeY < 1) {
-                  col.lerp(new THREE.Color('#0f172a'), 0.55);
+                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#0f172a'), isLightTheme() ? 0.32 : 0.55);
                 }
               } else if (!relevantCubie) {
-                col.lerp(new THREE.Color('#1e293b'), 0.8);
+                col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#1e293b'), isLightTheme() ? 0.62 : 0.8);
               }
             }
             st.mat.color.copy(col);
@@ -2330,6 +2392,23 @@
         if (currentCase) {
           document.getElementById('stage-2d-svg').innerHTML = generateCaseSVG(currentTab, currentCase);
         }
+        renderCasesList();
+      });
+
+      // Chế độ Sáng / Tối
+      const themeBtn = document.getElementById('btn-toggle-theme');
+      const syncThemeBtn = () => {
+        const light = isLightTheme();
+        document.getElementById('theme-icon').textContent = light ? '☀️' : '🌙';
+        document.getElementById('theme-label').textContent = light ? 'Sáng' : 'Tối';
+      };
+      syncThemeBtn();
+      themeBtn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('light');
+        try { localStorage.setItem('cfop-theme', isLightTheme() ? 'light' : 'dark'); } catch (e) {}
+        syncThemeBtn();
+        rubik3D.updateColorsAndHighlighting();
+        if (currentCase) document.getElementById('stage-2d-svg').innerHTML = generateCaseSVG(currentTab, currentCase);
         renderCasesList();
       });
 
