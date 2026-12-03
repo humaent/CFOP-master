@@ -1097,10 +1097,10 @@
 
     function generateCaseSVG(tab, caseItem) {
       const scheme = COLOR_SCHEMES[currentSchemeKey];
-      // Hình sơ đồ luôn nằm trên một tấm nền tối riêng để các ô màu/ô vàng nổi rõ ở cả hai chế độ
-      const light = false;
-      const dimColor = '#2a374d';
-      const strokeColor = '#090d16';
+      // Chế độ sáng: ô mờ dùng xám đậm để các ô vàng / ô màu nổi rõ trên nền trắng
+      const light = isLightTheme();
+      const dimColor = light ? '#64748b' : '#1e293b';
+      const strokeColor = light ? '#475569' : '#090d16';
       lastDiagramLabel = null;
 
       const N = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
@@ -1147,7 +1147,7 @@
 
         const S = 15, A = 0.866 * S, B = 0.5 * S, C = S, h = 0.455;
         const P = (x, y, z) => [50 + (x - z) * A, 50 + (x + z) * B - y * C];
-        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
+        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
         svg += poly([P(-1.5, 1.5, -1.5), P(1.5, 1.5, -1.5), P(1.5, -1.5, -1.5), P(1.5, -1.5, 1.5), P(-1.5, -1.5, 1.5), P(-1.5, 1.5, 1.5)], light ? '#e2e8f0' : '#0b1220', light ? '#94a3b8' : '#334155', 0.8);
         const cell = (info, pts) => {
           const cb = info.cubie;
@@ -1193,7 +1193,7 @@
           { col: 9, row: 3, n: [0, 0, -1], at: (r, c) => [1 - c, 1 - r, -1] },      // B
           { col: 3, row: 6, n: [0, -1, 0], at: (r, c) => [c - 1, -1, 1 - r] }       // D
         ];
-        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
+        let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
         for (const fc of faces) {
           for (let r = 0; r < 3; r++) {
             for (let c = 0; c < 3; c++) {
@@ -1235,7 +1235,7 @@
         return scheme[faceCode] || dimColor;
       };
 
-      let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow"><rect width="100" height="100" rx="12" fill="#0b1220"/>`;
+      let svg = `<svg viewBox="0 0 100 100" class="w-full h-full drop-shadow">`;
       const start = 17, cell = 22;
 
       for (let r = 0; r < 3; r++) {
@@ -1247,7 +1247,7 @@
 
       for (let i = 0; i < 3; i++) {
         const coord = i - 1;
-        const side = (info) => tab === 'oll' ? (info.face === 'U' ? scheme.U : (light ? '#cbd5e1' : '#334155')) : scheme[info.face];
+        const side = (info) => tab === 'oll' ? (info.face === 'U' ? scheme.U : (light ? '#64748b' : '#334155')) : scheme[info.face];
         const bFill = side(vSim.getStickerInfoAt(coord, 1, -1, 0, 0, -1));
         const fFill = side(vSim.getStickerInfoAt(coord, 1, 1, 0, 0, 1));
         const lFill = side(vSim.getStickerInfoAt(-1, 1, coord, -1, 0, 0));
@@ -1459,22 +1459,25 @@
             const baseHex = scheme[st.faceKey];
             const col = new THREE.Color(baseHex);
 
+            const light = isLightTheme();
+            let dimmed = false;
+            // Chế độ sáng: viên không highlight bị đẩy mạnh về xám tối; viên highlight giữ màu chuẩn + phát sáng nhẹ
+            const dimTo = (darkHex, darkAmt, lightHex, lightAmt) => {
+              col.lerp(new THREE.Color(light ? lightHex : darkHex), light ? lightAmt : darkAmt);
+              dimmed = true;
+            };
             if (this.smartHighlight) {
               if (this.currentMode === 'oll') {
-                if (c.homeY === 1 && st.faceKey !== 'U') {
-                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#1e293b'), isLightTheme() ? 0.62 : 0.78);
-                } else if (c.homeY < 1) {
-                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#0f172a'), isLightTheme() ? 0.28 : 0.45);
-                }
+                if (c.homeY === 1 && st.faceKey !== 'U') dimTo('#1e293b', 0.78, '#334155', 0.80);
+                else if (c.homeY < 1) dimTo('#0f172a', 0.45, '#334155', 0.60);
               } else if (this.currentMode === 'pll') {
-                if (c.homeY < 1) {
-                  col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#0f172a'), isLightTheme() ? 0.32 : 0.55);
-                }
+                if (c.homeY < 1) dimTo('#0f172a', 0.55, '#334155', 0.62);
               } else if (!relevantCubie) {
-                col.lerp(new THREE.Color(isLightTheme() ? '#475569' : '#1e293b'), isLightTheme() ? 0.62 : 0.8);
+                dimTo('#1e293b', 0.8, '#334155', 0.80);
               }
             }
             st.mat.color.copy(col);
+            if (st.mat.emissive) st.mat.emissive.copy(col).multiplyScalar(light && !dimmed ? 0.32 : 0);
           }
         }
       }
